@@ -8,7 +8,8 @@ namespace rigkit {
 namespace psd {
 
 /**
- * @brief One raster / section record as stored by this pack (not Photoshop's full tagged-block graph).
+ * @brief One raster / section record as stored by this pack (not Photoshop's full tagged-block
+ * graph).
  * @details Bounds are document pixels. `rgba` is tightly packed 8-bit samples at `w` x `h`:
  * RGB docs use R,G,B,A; CMYK docs use C,M,Y,K (no per-pixel alpha — PSD transparency is
  * multiplied into the inks on read). `blendMode` matches PixelBlendMode integers (0..17).

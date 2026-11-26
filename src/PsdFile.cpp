@@ -559,8 +559,8 @@ bool writeFile(const std::string& path, const PsdFile& file) {
 			b[static_cast<size_t>(i)][p] = L.rgba[p * 4 + 2];
 			if (cmyk) {
 				kk[static_cast<size_t>(i)][p] = L.rgba[p * 4 + 3];
-				const bool ink = L.rgba[p * 4 + 0] | L.rgba[p * 4 + 1] | L.rgba[p * 4 + 2] |
-								 L.rgba[p * 4 + 3];
+				const bool ink =
+					L.rgba[p * 4 + 0] | L.rgba[p * 4 + 1] | L.rgba[p * 4 + 2] | L.rgba[p * 4 + 3];
 				a[static_cast<size_t>(i)][p] = ink ? 255 : 0;
 			} else {
 				a[static_cast<size_t>(i)][p] = L.rgba[p * 4 + 3];
@@ -592,8 +592,7 @@ bool writeFile(const std::string& path, const PsdFile& file) {
 		const uint32_t maskChBytes = static_cast<uint32_t>(mw * mh + 2);
 		const uint32_t maskDataLen = L.hasMask ? 20u : 0u;
 		const uint32_t lsctLen = (L.sectionType != 0) ? 16u : 0u; // 8BIM + lsct + len + type
-		const uint32_t extra =
-			4 + maskDataLen + 4 + static_cast<uint32_t>(names.size()) + lsctLen;
+		const uint32_t extra = 4 + maskDataLen + 4 + static_cast<uint32_t>(names.size()) + lsctLen;
 		layerInfo += 16 + 2 + chCount * 6 + 8 + 4 + static_cast<int>(extra);
 		layerInfo += static_cast<int>(colorCh * static_cast<int>(chBytes));
 		if (L.hasMask) {
@@ -695,4 +694,3 @@ bool writeFile(const std::string& path, const PsdFile& file) {
 
 } // namespace psd
 } // namespace rigkit
-
