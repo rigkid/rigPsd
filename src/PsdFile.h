@@ -20,6 +20,7 @@ struct PsdLayer {
 	std::string name = "Layer";
 	bool visible = true;
 	float opacity = 1.f;
+	bool clipping = false; ///< Clip to the layer below (Photoshop clipping byte)
 	int blendMode = 0;
 	int sectionType = 0;
 	int left = 0;

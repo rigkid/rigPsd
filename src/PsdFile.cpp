@@ -331,6 +331,7 @@ bool readFile(const std::string& path, PsdFile& out) {
 		std::vector<int16_t> chId;
 		std::vector<uint32_t> chLen;
 		uint8_t opacity = 255;
+		uint8_t clipping = 0;
 		uint8_t flags = 0;
 		std::string name;
 		int blendMode = 0;
@@ -369,8 +370,7 @@ bool readFile(const std::string& path, PsdFile& out) {
 		if (!readU8(in, rec.opacity)) {
 			return false;
 		}
-		uint8_t clipping = 0;
-		if (!readU8(in, clipping) || !readU8(in, rec.flags)) {
+		if (!readU8(in, rec.clipping) || !readU8(in, rec.flags)) {
 			return false;
 		}
 		uint8_t filler = 0;
@@ -485,6 +485,7 @@ bool readFile(const std::string& path, PsdFile& out) {
 		layer.name = rec.name.empty() ? "Layer" : rec.name;
 		layer.visible = (rec.flags & 0x02) == 0;
 		layer.opacity = rec.opacity / 255.f;
+		layer.clipping = rec.clipping != 0;
 		layer.blendMode = rec.blendMode;
 		layer.sectionType = rec.sectionType;
 		layer.left = rec.left;
@@ -631,7 +632,7 @@ bool writeFile(const std::string& path, const PsdFile& file) {
 		blendKeyFromMode(L.blendMode, key);
 		out.write(key, 4);
 		writeU8(out, static_cast<uint8_t>(std::clamp(L.opacity, 0.f, 1.f) * 255.f));
-		writeU8(out, 0);
+		writeU8(out, L.clipping ? 1 : 0);
 		writeU8(out, L.visible ? 0 : 2);
 		writeU8(out, 0);
 		const auto names = nameBytes(L.name);
