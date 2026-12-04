@@ -1,11 +1,15 @@
 # rigPsd
 
-Leaf PSD IO: 8-bit RGB layered read and write. Format model only - mapping onto
-`CPixelLayer` lives in **rigPixelPlotter**. `setup()` registers `.psd` on
-`pixel::PixelFormatRegistry` (`psd::registerPixelFormats`).
+Zero-dependency leaf PSD IO: layered 8-bit RGB and CMYK read and write. Format
+model only - pixel/editor sessions (such as **rigPixelPlotter**) adapt
+`PsdFile` into their own layer model when this pack is linked.
 
-Does not model text, smart objects, adjustment layers, or ABR. Unknown Photoshop
-tagged blocks are skipped on read and not preserved on write.
+Supports layer bounds, opacity, visibility, clipping, blend modes, layer groups
+(`sectionType`), and user layer masks (channel -2).
+
+Does not model text, smart objects, adjustment layers, 16/32-bit channels,
+large PSB (>2 GB), or ABR brushes. Unknown Photoshop tagged blocks are skipped
+on read and not preserved on write.
 
 ## Use
 
@@ -17,24 +21,20 @@ rigkit::psd::readFile("in.psd", file);
 rigkit::psd::writeFile("out.psd", file);
 ```
 
-Pixel hosts call `PixelDoc::importFile` / `exportFile` (`.psd`) when this pack
-is linked and registered.
+## Smoke
+
+```bash
+cmake -S tools/ci -B tools/ci/build
+cmake --build tools/ci/build --target rigPsd psd_smoke
+./tools/ci/build/pack/psd_smoke
+```
+
+## License
+
+MIT.
 
 ## Style
 
-Format first-party `src/` and `examples/` with clang-format before commit (never `third_party/`).
-
-```bash
-./tools/format.sh
-./tools/install-hooks.sh    # once per clone - pre-commit formats staged C/C++
-```
-
-Hooks only look for `clang-format` on PATH and warn, without formatting, when it is missing. Put it on PATH:
-
-- **Windows:** install [LLVM](https://github.com/llvm/llvm-project/releases) (enable "Add LLVM to the system PATH"), or `winget install LLVM.LLVM`, then open a new shell. Confirm: `clang-format --version`.
-- **macOS:** `brew install clang-format`
-- **Linux:** `sudo apt install clang-format`
-
-From a RigKit host checkout, `./tools/install-hooks.sh` wires every pack repo. Full policy: [RigKit packs Style](https://github.com/rigkid/RigKit/blob/main/packs/README.md#style).
+Follow the [RigKit Style Guide](https://github.com/rigkid/RigKit/blob/main/docs/style.md) (`./tools/format.sh`, `./tools/install-hooks.sh`).
 
 [API/docs](https://rigkid.github.io/rigPsd/)

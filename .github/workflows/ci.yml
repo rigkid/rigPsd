@@ -3,12 +3,11 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
 
-# Private RigKit host + sibling packs need org/repo secret RIGKIT_CI_TOKEN
-# (PAT with Contents:read on rigkid/RigKit and in-org pack remotes).
 env:
   PACK: rigPsd
+  SMOKE: psd_smoke
 
 jobs:
   style:
@@ -34,14 +33,6 @@ jobs:
   library:
     runs-on: ubuntu-latest
     steps:
-      - name: Check private-repo CI token
-        env:
-          RIGKIT_CI_TOKEN: ${{ secrets.RIGKIT_CI_TOKEN }}
-        run: |
-          if [ -z "$RIGKIT_CI_TOKEN" ]; then
-            echo "::warning::No RIGKIT_CI_TOKEN. Public remotes still clone; jobs that reach a private in-org pack will fail later."
-          fi
-
       - name: Checkout pack
         uses: actions/checkout@v4
         with:
@@ -53,7 +44,6 @@ jobs:
           repository: rigkid/RigKit
           path: host
           submodules: recursive
-          token: ${{ secrets.RIGKIT_CI_TOKEN || github.token }}
 
       - name: Overlay pack under test
         run: |
@@ -77,7 +67,16 @@ jobs:
           -G Ninja
           -DCMAKE_BUILD_TYPE=Release
 
-      - name: Build pack library
+      - name: Build pack library + unit smoke
         working-directory: host
-        run: cmake --build "packs/${PACK}/tools/ci/build" --target rigPsd
+        run: >
+          cmake --build "packs/${PACK}/tools/ci/build"
+          --target ${PACK} ${SMOKE}
 
+      - name: Run unit smoke
+        working-directory: host
+        run: |
+          BUILD="packs/${PACK}/tools/ci/build"
+          BIN=$(find "$BUILD" -type f -name "$SMOKE" -executable | head -1)
+          test -n "$BIN"
+          "$BIN"

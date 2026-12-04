@@ -5,14 +5,8 @@
   "version": "0.2.0",
   "author": "Rigkid",
   "license": "MIT Rigkid Contributors",
-  "description": "Layered 8-bit RGB PSD/PSB-lite read and write. Format model only - leaf IO. Registers .psd on PixelFormatRegistry.",
-  "dependencies": [
-    {
-      "name": "rigPixelPlotComponent",
-      "url": "https://github.com/rigkid/rigPixelPlotComponent.git",
-      "ref": "main"
-    }
-  ],
+  "description": "Layered 8-bit RGB/CMYK PSD read and write. Format model only - zero-dep leaf IO.",
+  "dependencies": [],
   "include_paths": [
     "src"
   ]

@@ -600,7 +600,8 @@ bool writeFile(const std::string& path, const PsdFile& file) {
 			layerInfo += static_cast<int>(maskChBytes);
 		}
 	}
-	if (layerInfo & 1) {
+	const bool padLayerInfo = (layerInfo & 1) != 0;
+	if (padLayerInfo) {
 		++layerInfo;
 	}
 	writeU32(out, static_cast<uint32_t>(layerInfo + 4));
@@ -680,7 +681,7 @@ bool writeFile(const std::string& path, const PsdFile& file) {
 			writePlane(L.maskLuma);
 		}
 	}
-	if (layerInfo & 1) {
+	if (padLayerInfo) {
 		writeU8(out, 0);
 	}
 
