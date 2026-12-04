@@ -1,6 +1,9 @@
 #include "rigPsd.h"
 
+#include "PixelPsdFormats.h"
+#include "core/RigKitEngine.h"
 #include "core/pack/PackRegistry.h"
+#include "ecs/MEcs.h"
 
 #include <spdlog/spdlog.h>
 
@@ -14,7 +17,13 @@ bool rigPsd::init() {
 }
 
 void rigPsd::setup() {
-	spdlog::info("[rigPsd] setup");
+	auto* engine = getEngine();
+	if (engine) {
+		if (auto* ecs = engine->getECSManager()) {
+			psd::registerPixelFormats(*ecs);
+		}
+	}
+	spdlog::info("[rigPsd] setup (PSD format registry)");
 }
 
 } // namespace rigkit

@@ -1,8 +1,11 @@
 # rigPsd
 
-Leaf PSD IO: 8-bit RGB layered read and write. Format model only - mapping onto `CPixelLayer` lives in **rigPixelPlotter**.
+Leaf PSD IO: 8-bit RGB layered read and write. Format model only - mapping onto
+`CPixelLayer` lives in **rigPixelPlotter**. `setup()` registers `.psd` on
+`pixel::PixelFormatRegistry` (`psd::registerPixelFormats`).
 
-Does not model text, smart objects, adjustment layers, or ABR. Unknown Photoshop tagged blocks are skipped on read and not preserved on write.
+Does not model text, smart objects, adjustment layers, or ABR. Unknown Photoshop
+tagged blocks are skipped on read and not preserved on write.
 
 ## Use
 
@@ -14,7 +17,8 @@ rigkit::psd::readFile("in.psd", file);
 rigkit::psd::writeFile("out.psd", file);
 ```
 
-Pixel hosts call `PixelDoc::loadPsd` / `savePsd` when this pack is linked.
+Pixel hosts call `PixelDoc::importFile` / `exportFile` (`.psd`) when this pack
+is linked and registered.
 
 ## Style
 
