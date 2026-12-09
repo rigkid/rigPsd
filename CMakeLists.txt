@@ -11,6 +11,7 @@ target_link_libraries(${PACK_NAME} PUBLIC rigkit)
 target_include_directories(${PACK_NAME} PUBLIC
 	$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/src>
 )
+target_compile_definitions(${PACK_NAME} PUBLIC RIGKIT_HAS_RIGPSD=1)
 
 if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/tools/psd_smoke.cpp")
 	add_executable(psd_smoke "${CMAKE_CURRENT_LIST_DIR}/tools/psd_smoke.cpp")
